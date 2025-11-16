@@ -29,7 +29,7 @@ function App() {
     };
 
     function fetchAllPokemon(){
-      for (let i = 1; i <= 25; i++){
+      for (let i = 1; i <= 10; i++){
         pokemonsFetches.push(fetchPokemon(i));        
       }
     }
@@ -78,7 +78,7 @@ function App() {
   }
 
   const showOptions = currentDifficult === 0 ? <Options handleClick={handleChangeDifficult} /> : 
-      <GenerateCards numberOfCards={currentDifficult} handleScores={handleScores} maximumScore={maximumScore} cardsList={pokemonsList}/>;
+      <GenerateCards numberOfCards={currentDifficult} handleScores={handleScores} maximumScore={maximumScore} cardsList={pokemonsList} setCardList={setPokemonsList}/>;
   const showLoading = (<h1>LOADING...</h1>);
   return (
     <div className="min-h-screen main-container flex flex-col items-center bg-linear-to-b from-green-100 to-yellow-500 mx-auto">
