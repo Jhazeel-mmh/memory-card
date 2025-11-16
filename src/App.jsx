@@ -3,9 +3,8 @@ import Options from './componets/Options';
 import GenerateCards from './componets/GenerateCards'
 
 function App() {
-  const BASE_URL = 'https://pokeapi.co/api/v2/pokemon/';
-
   const [pokemonsList, setPokemonsList] = useState([]);
+  const [cargandoFetch, setCargandoFetch] = useState(true);
   const [currentDifficult, setDifficult] = useState(0);
   const [maximumScore, setMaximumScore] = useState({
     'easy': 0,
@@ -16,26 +15,44 @@ function App() {
   
 
   useEffect(() => {
+    const BASE_URL = 'https://pokeapi.co/api/v2/pokemon/';
+    const pokemonsFetches = [];
     async function fetchPokemon(id) {
       try {
         const response = await fetch(`${BASE_URL}${id}`);
         const info = await response.json();
-        console.log(info);
-        setPokemonsList((prevPokemonList) => [...prevPokemonList, info])
+        return info;
       } catch (error) {
         console.error(error);
+        return null;
       }
     };
 
-    async function fetchAllPokemon(){
+    function fetchAllPokemon(){
       for (let i = 1; i <= 25; i++){
-        fetchPokemon(i);
+        pokemonsFetches.push(fetchPokemon(i));        
       }
     }
 
-
+    
     fetchAllPokemon();
+    
+    Promise.all(pokemonsFetches).then(results => {
+      const validResults = results.filter(info => info !== null);
+      setPokemonsList(validResults);
+      setCargandoFetch(false);
+    }).catch(errors => {
+      console.log('Error resolve all promises: ', errors)
+    });
+
+
   }, []);
+
+  useEffect(() => {
+    if (!cargandoFetch && pokemonsList.length > 0){
+      console.log("resultados: ", pokemonsList);
+    }
+  }, [cargandoFetch, pokemonsList])
   
  
   function handleChangeDifficult(e){
