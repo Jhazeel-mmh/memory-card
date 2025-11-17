@@ -32,8 +32,10 @@ function GenerateCards({numberOfCards, handleScores, maximumScore, cardsList, se
             if (!cardsList[i].used) {
                 currentSet.add(cardsList[i]);
                 ok = true;
+                break;
             } 
         }
+        
         if (!ok){
             setInGameStatus('Win');
             return;
@@ -43,8 +45,8 @@ function GenerateCards({numberOfCards, handleScores, maximumScore, cardsList, se
             const randomIndex = Math.floor(Math.random() * 10);
             currentSet.add(cardsList[randomIndex]);
         }
-
-        updateCardsToGenerate(currentSet);
+        const finalSet = Array.from(currentSet);
+        updateCardsToGenerate(finalSet);
     }
 
     useEffect(() => {
@@ -62,7 +64,6 @@ function GenerateCards({numberOfCards, handleScores, maximumScore, cardsList, se
             <div className="options-game">
                 <button type="button">Home</button>
                 <button type="button">Retry</button>
-                {cardsToGenerate.size === 0 && <button type="button" onClick={getNewSetOfCards} >Start</button>}
             </div>
             <div className="gameWorkingArea w-full min-h-screen">
               { 

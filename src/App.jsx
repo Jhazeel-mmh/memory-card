@@ -5,6 +5,7 @@ import GenerateCards from './componets/GenerateCards'
 function App() {
   const [pokemonsList, setPokemonsList] = useState([]);
   const [cargandoFetch, setCargandoFetch] = useState(true);
+  const [agregandoUsed, setAgregandoUsed] = useState(true);
   const [currentDifficult, setDifficult] = useState(0);
   const [maximumScore, setMaximumScore] = useState({
     'easy': 0,
@@ -51,6 +52,17 @@ function App() {
   useEffect(() => {
     if (!cargandoFetch && pokemonsList.length > 0){
       console.log("resultados: ", pokemonsList);
+
+      const newPokemonList = pokemonsList.map(el => {
+        el.used = false;
+        return el;
+      });
+      if (agregandoUsed){
+        setPokemonsList(newPokemonList);
+        setAgregandoUsed(false);
+        console.log("resultados: ", pokemonsList);
+      }
+      
     }
   }, [cargandoFetch, pokemonsList])
   
