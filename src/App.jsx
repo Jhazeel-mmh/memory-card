@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import Options from './componets/Options';
 import GenerateCards from './componets/GenerateCards'
+import gtHubLogo from './assets/github.png'
 
 function App() {
   const [pokemonsList, setPokemonsList] = useState([]);
@@ -99,7 +100,14 @@ function App() {
   return (
     <div className="main-container min-h-screen min-w-full bg-linear-to-b from-green-300 to-yellow-500 mx-auto 
                      flex flex-col items-center justify-center gap-10 text-green-100">
-      <h1 className='font-black text-8xl text-neutral-100'>Memory Card</h1>
+      <header className='flex flex-col sm:flex-row gap-5 items-center wrap'>
+        <h1 className='font-black text-8xl text-neutral-100'>Memory Card</h1>
+        <a href="https://github.com/Jhazeel-mmh" target="_blank" rel="noopener noreferrer">
+          <img className='size-20' src={gtHubLogo} alt="github"/>
+        </a>
+        
+      </header>
+      
       {!pokemonsList ? showLoading : showOptions} 
     </div>
   )
