@@ -60,7 +60,6 @@ function App() {
       if (agregandoUsed){
         setPokemonsList(newPokemonList);
         setAgregandoUsed(false);
-        console.log("resultados: ", pokemonsList);
       }
       
     }
