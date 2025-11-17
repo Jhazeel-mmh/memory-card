@@ -79,6 +79,10 @@ function App() {
     }
   }
 
+  function resetDificulty(){
+    setDifficult(0);
+  }
+
   function handleScores(newScore, dificult){
     if (newScore > maximumScore[dificult]){
       const s = {
@@ -89,12 +93,14 @@ function App() {
     }
   }
 
+
   const showOptions = currentDifficult === 0 ? <Options handleClick={handleChangeDifficult} /> : 
-      <GenerateCards numberOfCards={currentDifficult} handleScores={handleScores} maximumScore={maximumScore} cardsList={pokemonsList} setCardList={setPokemonsList}/>;
+      <GenerateCards numberOfCards={currentDifficult} handleScores={handleScores} maximumScore={maximumScore} cardsList={pokemonsList} setCardList={setPokemonsList} goHome={resetDificulty}/>;
   const showLoading = (<h1>LOADING...</h1>);
   return (
-    <div className="min-h-screen main-container flex flex-col items-center bg-linear-to-b from-green-100 to-yellow-500 mx-auto">
-      <h1>Memory Card</h1>
+    <div className="main-container min-h-screen min-w-full bg-linear-to-b from-green-300 to-yellow-500 mx-auto 
+                     flex flex-col items-center justify-center gap-10 text-green-100">
+      <h1 className='font-black text-8xl text-neutral-100'>Memory Card</h1>
       {!pokemonsList ? showLoading : showOptions} 
     </div>
   )

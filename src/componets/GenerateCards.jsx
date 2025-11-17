@@ -1,9 +1,10 @@
 import { useEffect, useState} from "react";
 import PokemonCard from "./PokemonCard";
+import Button from "./Button";
 
 
 
-function GenerateCards({numberOfCards, handleScores, maximumScore, cardsList, setCardList}){
+function GenerateCards({numberOfCards, handleScores, maximumScore, cardsList, setCardList, goHome}){
     const [currentScore, setCurrentScore] = useState(0);
     const [inGameStatus, setInGameStatus] = useState('InGame');
     const [cardsToGenerate, updateCardsToGenerate] = useState([]);
@@ -13,16 +14,28 @@ function GenerateCards({numberOfCards, handleScores, maximumScore, cardsList, se
         const id = e.target.id;
         if (cardsList[id-1].used){
             setInGameStatus('Lose');
+            handleScores(currentScore, dificult);
             return;
         }
 
+        setCurrentScore(prev => prev + 1);
+
         setCardList(prev => {
-            const p = {
-                ...prev
-            }
-            p[id-1].used = true;
-            return p;
+            prev[id-1].used = true;
+            return prev;
         });   
+    }
+
+    function resetGame(){
+        const resetedList = cardsList.map((elem) => {
+            elem.used = false;
+            return elem;
+        });
+        setCardList(resetedList);
+        handleScores(currentScore, dificult);
+        setCurrentScore(0);
+        setInGameStatus('InGame');
+        console.log('Reset')
     }
 
     function getNewSetOfCards(){
@@ -53,26 +66,31 @@ function GenerateCards({numberOfCards, handleScores, maximumScore, cardsList, se
         getNewSetOfCards();
     }, [cardsList])
     
+    function handleHome(){
+        goHome();
+        resetGame();
+    }
 
     return (
-        <div className="game">
-            <div className="utlities">
-                <p>Max Score: {maximumScore[dificult]}</p>
-                <p>Current Score: {currentScore}</p>
-                <p>GameStatus: {inGameStatus}</p>
+        <div className="game w-8/12 p-10 h-auto bg-linear-to-t from-emerald-600 to-emerald-300 flex flex-col gap-8 items-center justify-center
+                         border-b-neutral-200 rounded-2xl border-5 border-solid outline-white">
+            <div className="game__header w-full h-50 flex gap-40 items-center justify-center">
+                <div className="utlities flex gap-3 flex-wrap">
+                    <p className="text-lg border-2 border-solid border-neutral-100 p-2 rounded-sm bg-emerald-600 hover:scale-110 transition-transform"><span className="text-bold text-2xl">Max Score</span>:   {maximumScore[dificult]}</p>
+                    <p className="text-lg border-2 border-solid border-neutral-100 p-2 rounded-sm bg-emerald-600 hover:scale-110 transition-transform"><span className="text-bold text-2xl">Current Score</span>:   {currentScore}</p>
+                    <p className="text-lg border-2 border-solid border-neutral-100 p-2 rounded-sm bg-emerald-600 hover:scale-110 transition-transform"><span className="text-bold text-2xl">Game Status</span>:   {inGameStatus}</p>
+                </div>
+                <div className="options-game flex gap-3 flex-wrap text-2xl tex-extrabold">
+                    <Button onClick={handleHome}>Home</Button>
+                    <Button onClick={resetGame}>Retry</Button>
+                </div>
             </div>
-            <div className="options-game">
-                <button type="button">Home</button>
-                <button type="button">Retry</button>
-            </div>
-            <div className="gameWorkingArea w-full min-h-screen">
+            
+            <div className="gameWorkingArea h-auto w-270 flex flex-wrap gap-3.5 justify-center items-center">
               { 
-                cardsToGenerate.size === 0 ? getNewSetOfCards() :
                 cardsToGenerate.map(el => <PokemonCard {...el} key={el.id} onClick={handleClickOnCard} />)
               }
             </div>
-            <button type="button" onClick={() => setCurrentScore(currentScore + 1)}></button>
-            <button type="button" onClick={handleScores}></button>
         </div>   
     )
 }

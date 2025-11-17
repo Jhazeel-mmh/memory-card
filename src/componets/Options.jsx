@@ -1,10 +1,11 @@
+import Button from "./Button";
 
 function Options({handleClick}){
     return ( 
-        <div className="options">
-            <button id='easy' type="button" onClick={handleClick }>Easy</button>
-            <button id='medium' type="button" onClick={handleClick}>Medium</button>
-            <button id='hard' type="button" onClick={handleClick}>Hard</button>
+        <div className="options flex gap-5">
+            <Button onClick={handleClick} id='easy' >Easy</Button>
+            <Button onClick={handleClick} id='medium'>Medium</Button>
+            <Button onClick={handleClick} id='hard'>Hard</Button>
         </div>
   )
 }
